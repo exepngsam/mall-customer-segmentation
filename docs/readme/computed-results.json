@@ -1,0 +1,629 @@
+{
+  "dataset": {
+    "isSample": true,
+    "seed": 2025,
+    "rows": 200,
+    "validRows": 200,
+    "femaleCount": 119,
+    "maleCount": 81
+  },
+  "descriptiveStats": [
+    {
+      "feature": "Age",
+      "count": 200,
+      "mean": 38.25,
+      "median": 37,
+      "modes": [
+        38
+      ],
+      "hasRepeatedMode": true,
+      "sampleStd": 11.761768403598989,
+      "sampleVariance": 138.3391959798995,
+      "min": 18,
+      "max": 70,
+      "q1": 30,
+      "q3": 46,
+      "iqr": 16
+    },
+    {
+      "feature": "Annual Income (k$)",
+      "count": 200,
+      "mean": 57.295,
+      "median": 58,
+      "modes": [
+        58,
+        63
+      ],
+      "hasRepeatedMode": true,
+      "sampleStd": 25.41846705324071,
+      "sampleVariance": 646.0984673366835,
+      "min": 15,
+      "max": 113,
+      "q1": 33,
+      "q3": 77.25,
+      "iqr": 44.25
+    },
+    {
+      "feature": "Spending Score (1-100)",
+      "count": 200,
+      "mean": 49.015,
+      "median": 49,
+      "modes": [
+        50
+      ],
+      "hasRepeatedMode": true,
+      "sampleStd": 26.46937692075248,
+      "sampleVariance": 700.6279145728641,
+      "min": 1,
+      "max": 99,
+      "q1": 24.75,
+      "q3": 74,
+      "iqr": 49.25
+    }
+  ],
+  "correlations": [
+    {
+      "a": "Age",
+      "b": "Annual Income (k$)",
+      "r": -0.0701874451706432,
+      "highMulticollinearity": false
+    },
+    {
+      "a": "Age",
+      "b": "Spending Score (1-100)",
+      "r": -0.4554305719247094,
+      "highMulticollinearity": false
+    },
+    {
+      "a": "Annual Income (k$)",
+      "b": "Spending Score (1-100)",
+      "r": 0.18043338394898545,
+      "highMulticollinearity": false
+    }
+  ],
+  "suggestedK": 5,
+  "sweep": [
+    {
+      "k": 1,
+      "wcss": 400,
+      "silhouette": null
+    },
+    {
+      "k": 2,
+      "wcss": 255.97945454814123,
+      "silhouette": 0.4224136807173422
+    },
+    {
+      "k": 3,
+      "wcss": 167.391833755775,
+      "silhouette": 0.37610713190782724
+    },
+    {
+      "k": 4,
+      "wcss": 91.48498539184182,
+      "silhouette": 0.5350609595011359
+    },
+    {
+      "k": 5,
+      "wcss": 47.210393736478835,
+      "silhouette": 0.6068074329027421
+    },
+    {
+      "k": 6,
+      "wcss": 38.02334642885886,
+      "silhouette": 0.5980176646929732
+    },
+    {
+      "k": 7,
+      "wcss": 33.051896108573374,
+      "silhouette": 0.5413598921457485
+    },
+    {
+      "k": 8,
+      "wcss": 28.266943617387025,
+      "silhouette": 0.4591129315711627
+    },
+    {
+      "k": 9,
+      "wcss": 25.527926392128144,
+      "silhouette": 0.4136247723372232
+    },
+    {
+      "k": 10,
+      "wcss": 22.74855694531398,
+      "silhouette": 0.42145622900706264
+    }
+  ],
+  "optimalRun": {
+    "k": 5,
+    "kmeansMetrics": {
+      "algorithm": "kmeans",
+      "k": 5,
+      "silhouette": 0.6068074329027421,
+      "daviesBouldin": 0.5167207484663995,
+      "calinskiHarabasz": 364.2946381965378,
+      "clusterSizes": [
+        36,
+        24,
+        72,
+        30,
+        38
+      ]
+    },
+    "hierarchicalMetrics": {
+      "algorithm": "hierarchical",
+      "k": 5,
+      "silhouette": 0.5965998647705925,
+      "daviesBouldin": 0.5271235906330253,
+      "calinskiHarabasz": 349.5981968921586,
+      "clusterSizes": [
+        33,
+        23,
+        75,
+        31,
+        38
+      ]
+    },
+    "adjustedRandIndex": 0.9285718307400829,
+    "kmeansWcss": 47.210393736478835,
+    "kmeansIterations": 4,
+    "profiles": [
+      {
+        "clusterId": 0,
+        "count": 36,
+        "sharePct": 18,
+        "ruleName": "Lower income · lower spending",
+        "friendlyName": "Budget-Conscious",
+        "age": {
+          "mean": 44.19444444444444,
+          "median": 43,
+          "zScore": 0.5054039699188007
+        },
+        "income": {
+          "mean": 26.5,
+          "median": 26,
+          "zScore": -1.2115207394489123
+        },
+        "spending": {
+          "mean": 19.444444444444443,
+          "median": 19.5,
+          "zScore": -1.1171609986924813
+        },
+        "genderMix": {
+          "femaleCount": 23,
+          "maleCount": 13,
+          "femalePct": 63.888888888888886,
+          "malePct": 36.11111111111111
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      },
+      {
+        "clusterId": 1,
+        "count": 24,
+        "sharePct": 12,
+        "ruleName": "Lower income · higher spending",
+        "friendlyName": "Aspirational Spenders",
+        "age": {
+          "mean": 25,
+          "median": 25,
+          "zScore": -1.1265312787442427
+        },
+        "income": {
+          "mean": 27.875,
+          "median": 28,
+          "zScore": -1.1574262105727229
+        },
+        "spending": {
+          "mean": 78.875,
+          "median": 78,
+          "zScore": 1.1280960669908784
+        },
+        "genderMix": {
+          "femaleCount": 14,
+          "maleCount": 10,
+          "femalePct": 58.333333333333336,
+          "malePct": 41.66666666666667
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      },
+      {
+        "clusterId": 2,
+        "count": 72,
+        "sharePct": 36,
+        "ruleName": "Average income · average spending",
+        "friendlyName": "Balanced Core",
+        "age": {
+          "mean": 41.611111111111114,
+          "median": 42,
+          "zScore": 0.2857657960755839
+        },
+        "income": {
+          "mean": 55.80555555555556,
+          "median": 57,
+          "zScore": -0.058596942188712704
+        },
+        "spending": {
+          "mean": 48.958333333333336,
+          "median": 49.5,
+          "zScore": -0.002140838707171726
+        },
+        "genderMix": {
+          "femaleCount": 43,
+          "maleCount": 29,
+          "femalePct": 59.72222222222222,
+          "malePct": 40.27777777777778
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      },
+      {
+        "clusterId": 3,
+        "count": 30,
+        "sharePct": 15,
+        "ruleName": "Higher income · lower spending",
+        "friendlyName": "Conservative High-Earners",
+        "age": {
+          "mean": 41.833333333333336,
+          "median": 39.5,
+          "zScore": 0.3046594024276885
+        },
+        "income": {
+          "mean": 83.66666666666667,
+          "median": 82,
+          "zScore": 1.0375002792823587
+        },
+        "spending": {
+          "mean": 17.466666666666665,
+          "median": 18.5,
+          "zScore": -1.1918804672957322
+        },
+        "genderMix": {
+          "femaleCount": 15,
+          "maleCount": 15,
+          "femalePct": 50,
+          "malePct": 50
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      },
+      {
+        "clusterId": 4,
+        "count": 38,
+        "sharePct": 19,
+        "ruleName": "Higher income · higher spending",
+        "friendlyName": "High-Income High-Spend",
+        "age": {
+          "mean": 31.789473684210527,
+          "median": 31.5,
+          "zScore": -0.549281884670728
+        },
+        "income": {
+          "mean": 87.05263157894737,
+          "median": 88.5,
+          "zScore": 1.170709135079546
+        },
+        "spending": {
+          "mean": 83.1842105263158,
+          "median": 83.5,
+          "zScore": 1.2908959144983312
+        },
+        "genderMix": {
+          "femaleCount": 24,
+          "maleCount": 14,
+          "femalePct": 63.1578947368421,
+          "malePct": 36.84210526315789
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      }
+    ]
+  },
+  "k5Run": {
+    "k": 5,
+    "kmeansMetrics": {
+      "algorithm": "kmeans",
+      "k": 5,
+      "silhouette": 0.6068074329027421,
+      "daviesBouldin": 0.5167207484663995,
+      "calinskiHarabasz": 364.2946381965378,
+      "clusterSizes": [
+        36,
+        24,
+        72,
+        30,
+        38
+      ]
+    },
+    "hierarchicalMetrics": {
+      "algorithm": "hierarchical",
+      "k": 5,
+      "silhouette": 0.5965998647705925,
+      "daviesBouldin": 0.5271235906330253,
+      "calinskiHarabasz": 349.5981968921586,
+      "clusterSizes": [
+        33,
+        23,
+        75,
+        31,
+        38
+      ]
+    },
+    "adjustedRandIndex": 0.9285718307400829,
+    "profiles": [
+      {
+        "clusterId": 0,
+        "count": 36,
+        "sharePct": 18,
+        "ruleName": "Lower income · lower spending",
+        "friendlyName": "Budget-Conscious",
+        "age": {
+          "mean": 44.19444444444444,
+          "median": 43,
+          "zScore": 0.5054039699188007
+        },
+        "income": {
+          "mean": 26.5,
+          "median": 26,
+          "zScore": -1.2115207394489123
+        },
+        "spending": {
+          "mean": 19.444444444444443,
+          "median": 19.5,
+          "zScore": -1.1171609986924813
+        },
+        "genderMix": {
+          "femaleCount": 23,
+          "maleCount": 13,
+          "femalePct": 63.888888888888886,
+          "malePct": 36.11111111111111
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      },
+      {
+        "clusterId": 1,
+        "count": 24,
+        "sharePct": 12,
+        "ruleName": "Lower income · higher spending",
+        "friendlyName": "Aspirational Spenders",
+        "age": {
+          "mean": 25,
+          "median": 25,
+          "zScore": -1.1265312787442427
+        },
+        "income": {
+          "mean": 27.875,
+          "median": 28,
+          "zScore": -1.1574262105727229
+        },
+        "spending": {
+          "mean": 78.875,
+          "median": 78,
+          "zScore": 1.1280960669908784
+        },
+        "genderMix": {
+          "femaleCount": 14,
+          "maleCount": 10,
+          "femalePct": 58.333333333333336,
+          "malePct": 41.66666666666667
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      },
+      {
+        "clusterId": 2,
+        "count": 72,
+        "sharePct": 36,
+        "ruleName": "Average income · average spending",
+        "friendlyName": "Balanced Core",
+        "age": {
+          "mean": 41.611111111111114,
+          "median": 42,
+          "zScore": 0.2857657960755839
+        },
+        "income": {
+          "mean": 55.80555555555556,
+          "median": 57,
+          "zScore": -0.058596942188712704
+        },
+        "spending": {
+          "mean": 48.958333333333336,
+          "median": 49.5,
+          "zScore": -0.002140838707171726
+        },
+        "genderMix": {
+          "femaleCount": 43,
+          "maleCount": 29,
+          "femalePct": 59.72222222222222,
+          "malePct": 40.27777777777778
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      },
+      {
+        "clusterId": 3,
+        "count": 30,
+        "sharePct": 15,
+        "ruleName": "Higher income · lower spending",
+        "friendlyName": "Conservative High-Earners",
+        "age": {
+          "mean": 41.833333333333336,
+          "median": 39.5,
+          "zScore": 0.3046594024276885
+        },
+        "income": {
+          "mean": 83.66666666666667,
+          "median": 82,
+          "zScore": 1.0375002792823587
+        },
+        "spending": {
+          "mean": 17.466666666666665,
+          "median": 18.5,
+          "zScore": -1.1918804672957322
+        },
+        "genderMix": {
+          "femaleCount": 15,
+          "maleCount": 15,
+          "femalePct": 50,
+          "malePct": 50
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      },
+      {
+        "clusterId": 4,
+        "count": 38,
+        "sharePct": 19,
+        "ruleName": "Higher income · higher spending",
+        "friendlyName": "High-Income High-Spend",
+        "age": {
+          "mean": 31.789473684210527,
+          "median": 31.5,
+          "zScore": -0.549281884670728
+        },
+        "income": {
+          "mean": 87.05263157894737,
+          "median": 88.5,
+          "zScore": 1.170709135079546
+        },
+        "spending": {
+          "mean": 83.1842105263158,
+          "median": 83.5,
+          "zScore": 1.2908959144983312
+        },
+        "genderMix": {
+          "femaleCount": 24,
+          "maleCount": 14,
+          "femalePct": 63.1578947368421,
+          "malePct": 36.84210526315789
+        },
+        "algorithmLabel": "K-Means (k=5, StandardScaler)"
+      }
+    ]
+  },
+  "traceSteps": [
+    {
+      "iteration": 0,
+      "wcss": 100.7186,
+      "centroidsOriginal": [
+        {
+          "income": 21,
+          "spending": 5
+        },
+        {
+          "income": 24,
+          "spending": 74
+        },
+        {
+          "income": 50,
+          "spending": 43
+        },
+        {
+          "income": 63,
+          "spending": 26
+        },
+        {
+          "income": 98,
+          "spending": 94
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "wcss": 55.3721,
+      "centroidsOriginal": [
+        {
+          "income": 25.19,
+          "spending": 17.61
+        },
+        {
+          "income": 27.88,
+          "spending": 78.88
+        },
+        {
+          "income": 53.6,
+          "spending": 48.93
+        },
+        {
+          "income": 80.69,
+          "spending": 21.08
+        },
+        {
+          "income": 87.7,
+          "spending": 83.3
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "wcss": 47.3014,
+      "centroidsOriginal": [
+        {
+          "income": 26.5,
+          "spending": 19.44
+        },
+        {
+          "income": 27.88,
+          "spending": 78.88
+        },
+        {
+          "income": 55.66,
+          "spending": 49.21
+        },
+        {
+          "income": 83.1,
+          "spending": 17.9
+        },
+        {
+          "income": 87.05,
+          "spending": 83.18
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "wcss": 47.2104,
+      "centroidsOriginal": [
+        {
+          "income": 26.5,
+          "spending": 19.44
+        },
+        {
+          "income": 27.88,
+          "spending": 78.88
+        },
+        {
+          "income": 55.81,
+          "spending": 48.96
+        },
+        {
+          "income": 83.67,
+          "spending": 17.47
+        },
+        {
+          "income": 87.05,
+          "spending": 83.18
+        }
+      ]
+    },
+    {
+      "iteration": 4,
+      "wcss": 47.2104,
+      "centroidsOriginal": [
+        {
+          "income": 26.5,
+          "spending": 19.44
+        },
+        {
+          "income": 27.88,
+          "spending": 78.88
+        },
+        {
+          "income": 55.81,
+          "spending": 48.96
+        },
+        {
+          "income": 83.67,
+          "spending": 17.47
+        },
+        {
+          "income": 87.05,
+          "spending": 83.18
+        }
+      ]
+    }
+  ]
+}

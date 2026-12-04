@@ -51,18 +51,57 @@ function initKMeansPlusPlus(matrix: number[][], k: number, rng: () => number): n
   return centroids;
 }
 
+export interface KMeansIterationTrace {
+  iteration: number;
+  centroidsScaled: number[][];
+  labels: number[];
+  wcss: number;
+}
+
 function runSingleKMeans(
   matrix: number[][],
   k: number,
   maxIter: number,
   tol: number,
-  rng: () => number
-): { labels: number[]; centroids: number[][]; wcss: number; iterations: number } {
+  rng: () => number,
+  recordTrace = false
+): {
+  labels: number[];
+  centroids: number[][];
+  wcss: number;
+  iterations: number;
+  trace: KMeansIterationTrace[];
+} {
   const n = matrix.length;
   const dims = matrix[0].length;
   let centroids = initKMeansPlusPlus(matrix, k, rng);
   let labels = new Array(n).fill(0);
   let iterations = 0;
+  const trace: KMeansIterationTrace[] = [];
+
+  if (recordTrace) {
+    let initWcss = 0;
+    const initLabels = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) {
+      let bestC = 0;
+      let bestD2 = Infinity;
+      for (let c = 0; c < k; c++) {
+        const d2 = euclideanDistanceSq(matrix[i], centroids[c]);
+        if (d2 < bestD2) {
+          bestD2 = d2;
+          bestC = c;
+        }
+      }
+      initLabels[i] = bestC;
+      initWcss += bestD2;
+    }
+    trace.push({
+      iteration: 0,
+      centroidsScaled: centroids.map((c) => [...c]),
+      labels: initLabels,
+      wcss: initWcss,
+    });
+  }
 
   for (let iter = 0; iter < maxIter; iter++) {
     iterations = iter + 1;
@@ -127,6 +166,20 @@ function runSingleKMeans(
       shiftSq += euclideanDistanceSq(centroids[c], newCentroids[c]);
     }
     centroids = newCentroids;
+
+    if (recordTrace) {
+      let stepWcss = 0;
+      for (let i = 0; i < n; i++) {
+        stepWcss += euclideanDistanceSq(matrix[i], centroids[labels[i]]);
+      }
+      trace.push({
+        iteration: iterations,
+        centroidsScaled: centroids.map((c) => [...c]),
+        labels: [...labels],
+        wcss: stepWcss,
+      });
+    }
+
     if (shiftSq <= tol * tol) {
       break;
     }
@@ -148,7 +201,7 @@ function runSingleKMeans(
     wcss += bestD2;
   }
 
-  return { labels, centroids, wcss, iterations };
+  return { labels, centroids, wcss, iterations, trace };
 }
 
 export function computeClusterOriginalMeans(
@@ -205,6 +258,61 @@ function canonicalizeKMeansOrder(
   return {
     labels: labels.map((l) => remap[l]),
     centroidsScaled: order.map((oldIdx) => centroidsScaled[oldIdx]),
+  };
+}
+
+export function runKMeansWithTrace(
+  matrix: number[][],
+  records: PreprocessedRecord[],
+  k: number,
+  options?: { nInit?: number; maxIter?: number; tol?: number; seed?: number }
+): { result: KMeansResult; trace: KMeansIterationTrace[] } {
+  const nInit = options?.nInit ?? 10;
+  const maxIter = options?.maxIter ?? 300;
+  const tol = options?.tol ?? 1e-4;
+  const seed = options?.seed ?? 42;
+
+  let bestRun: ReturnType<typeof runSingleKMeans> | null = null;
+  for (let r = 0; r < nInit; r++) {
+    const rng = createRng(seed + r * 7919);
+    const run = runSingleKMeans(matrix, k, maxIter, tol, rng, true);
+    if (!bestRun || run.wcss < bestRun.wcss) {
+      bestRun = run;
+    }
+  }
+
+  // Apply canonical cluster ordering consistently across final result & all trace steps
+  const origMeans = computeClusterOriginalMeans(records, bestRun!.labels, k);
+  const order = Array.from({ length: k }, (_, c) => c).sort((a, b) => {
+    const incDiff = origMeans[a]['Annual Income (k$)'] - origMeans[b]['Annual Income (k$)'];
+    if (Math.abs(incDiff) > 1e-6) return incDiff;
+    return origMeans[a]['Spending Score (1-100)'] - origMeans[b]['Spending Score (1-100)'];
+  });
+  const remap = new Array(k).fill(0);
+  order.forEach((oldIdx, newIdx) => {
+    remap[oldIdx] = newIdx;
+  });
+
+  const orderedLabels = bestRun!.labels.map((l) => remap[l]);
+  const orderedCentroids = order.map((oldIdx) => bestRun!.centroids[oldIdx]);
+  const trace = bestRun!.trace.map((step) => ({
+    iteration: step.iteration,
+    wcss: step.wcss,
+    labels: step.labels.map((l) => remap[l]),
+    centroidsScaled: order.map((oldIdx) => step.centroidsScaled[oldIdx]),
+  }));
+
+  return {
+    result: {
+      k,
+      labels: orderedLabels,
+      centroidsScaled: orderedCentroids,
+      centroidsOriginal: computeClusterOriginalMeans(records, orderedLabels, k),
+      wcss: bestRun!.wcss,
+      iterations: bestRun!.iterations,
+      clusterSizes: computeClusterSizes(orderedLabels, k),
+    },
+    trace,
   };
 }
 

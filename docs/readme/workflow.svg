@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 230" width="1280" height="230" role="img" aria-label="Eight-stage analytical pipeline from Data through Quality, Preprocessing, Scaling, Clustering, Evaluation, Segments, and Marketing Actions.">
+  <style>
+    .wf-font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .stage {
+      opacity: 0.48;
+      transform: translateY(6px);
+      animation: stageLit 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .bar {
+      opacity: 0.2;
+      animation: barLit 0.45s ease-out forwards;
+    }
+    .conn {
+      stroke-dashoffset: 18;
+      animation: drawConn 0.3s ease-out forwards;
+    }
+    @keyframes stageLit {
+      from { opacity: 0.48; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes barLit {
+      from { opacity: 0.2; }
+      to   { opacity: 1; }
+    }
+    @keyframes drawConn {
+      to { stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stage, .bar, .conn {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="1279" height="229" rx="12" fill="#E9E6E1" stroke="rgba(23,23,23,0.14)"/>
+  <g class="wf-font">
+    <text x="48" y="38" font-size="11" font-weight="700" letter-spacing="1.8" fill="#5F5B55">END-TO-END CLIENT-SIDE PIPELINE</text>
+    <text x="48" y="58" font-size="18" font-weight="800" fill="#171717">Eight Reproducible Analytical Stages</text>
+    <g class="stage" style="animation-delay:0.15s">
+        <rect x="48" y="78" width="132" height="104" rx="8" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" stroke-width="1.2"/>
+        <rect x="48" y="78" width="132" height="5" rx="2" fill="#FF5A1F" class="bar" style="animation-delay:0.15s"/>
+        <text x="62" y="106" font-size="11" font-weight="700" fill="#A8360C">01</text>
+        <text x="62" y="132" font-size="15" font-weight="800" fill="#171717">Data</text>
+        <text x="62" y="156" font-size="11" font-weight="500" fill="#5F5B55">CSV &amp; Mapping</text>
+      </g>
+      <line x1="182" y1="130" x2="196" y2="130" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="18" class="conn" style="animation-delay:0.25s"/>
+    <g class="stage" style="animation-delay:0.37s">
+        <rect x="198" y="78" width="132" height="104" rx="8" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" stroke-width="1.2"/>
+        <rect x="198" y="78" width="132" height="5" rx="2" fill="#FF5A1F" class="bar" style="animation-delay:0.37s"/>
+        <text x="212" y="106" font-size="11" font-weight="700" fill="#A8360C">02</text>
+        <text x="212" y="132" font-size="15" font-weight="800" fill="#171717">Quality</text>
+        <text x="212" y="156" font-size="11" font-weight="500" fill="#5F5B55">Missing &amp; 1.5×IQR</text>
+      </g>
+      <line x1="332" y1="130" x2="346" y2="130" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="18" class="conn" style="animation-delay:0.47s"/>
+    <g class="stage" style="animation-delay:0.59s">
+        <rect x="348" y="78" width="132" height="104" rx="8" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" stroke-width="1.2"/>
+        <rect x="348" y="78" width="132" height="5" rx="2" fill="#FF5A1F" class="bar" style="animation-delay:0.59s"/>
+        <text x="362" y="106" font-size="11" font-weight="700" fill="#A8360C">03</text>
+        <text x="362" y="132" font-size="15" font-weight="800" fill="#171717">Preprocessing</text>
+        <text x="362" y="156" font-size="11" font-weight="500" fill="#5F5B55">Clean &amp; Encode</text>
+      </g>
+      <line x1="482" y1="130" x2="496" y2="130" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="18" class="conn" style="animation-delay:0.69s"/>
+    <g class="stage" style="animation-delay:0.81s">
+        <rect x="498" y="78" width="132" height="104" rx="8" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" stroke-width="1.2"/>
+        <rect x="498" y="78" width="132" height="5" rx="2" fill="#FF5A1F" class="bar" style="animation-delay:0.81s"/>
+        <text x="512" y="106" font-size="11" font-weight="700" fill="#A8360C">04</text>
+        <text x="512" y="132" font-size="15" font-weight="800" fill="#171717">Scaling</text>
+        <text x="512" y="156" font-size="11" font-weight="500" fill="#5F5B55">Z-Score / MinMax</text>
+      </g>
+      <line x1="632" y1="130" x2="646" y2="130" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="18" class="conn" style="animation-delay:0.91s"/>
+    <g class="stage" style="animation-delay:1.03s">
+        <rect x="648" y="78" width="132" height="104" rx="8" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" stroke-width="1.2"/>
+        <rect x="648" y="78" width="132" height="5" rx="2" fill="#FF5A1F" class="bar" style="animation-delay:1.03s"/>
+        <text x="662" y="106" font-size="11" font-weight="700" fill="#A8360C">05</text>
+        <text x="662" y="132" font-size="15" font-weight="800" fill="#171717">Clustering</text>
+        <text x="662" y="156" font-size="11" font-weight="500" fill="#5F5B55">K-Means &amp; Ward</text>
+      </g>
+      <line x1="782" y1="130" x2="796" y2="130" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="18" class="conn" style="animation-delay:1.13s"/>
+    <g class="stage" style="animation-delay:1.25s">
+        <rect x="798" y="78" width="132" height="104" rx="8" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" stroke-width="1.2"/>
+        <rect x="798" y="78" width="132" height="5" rx="2" fill="#FF5A1F" class="bar" style="animation-delay:1.25s"/>
+        <text x="812" y="106" font-size="11" font-weight="700" fill="#A8360C">06</text>
+        <text x="812" y="132" font-size="15" font-weight="800" fill="#171717">Evaluation</text>
+        <text x="812" y="156" font-size="11" font-weight="500" fill="#5F5B55">Sil · DB · CH · ARI</text>
+      </g>
+      <line x1="932" y1="130" x2="946" y2="130" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="18" class="conn" style="animation-delay:1.35s"/>
+    <g class="stage" style="animation-delay:1.47s">
+        <rect x="948" y="78" width="132" height="104" rx="8" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" stroke-width="1.2"/>
+        <rect x="948" y="78" width="132" height="5" rx="2" fill="#FF5A1F" class="bar" style="animation-delay:1.47s"/>
+        <text x="962" y="106" font-size="11" font-weight="700" fill="#A8360C">07</text>
+        <text x="962" y="132" font-size="15" font-weight="800" fill="#171717">Segments</text>
+        <text x="962" y="156" font-size="11" font-weight="500" fill="#5F5B55">±0.5 SD Profiles</text>
+      </g>
+      <line x1="1082" y1="130" x2="1096" y2="130" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="18" class="conn" style="animation-delay:1.57s"/>
+    <g class="stage" style="animation-delay:1.69s">
+        <rect x="1098" y="78" width="132" height="104" rx="8" fill="#FFFFFF" stroke="rgba(23,23,23,0.16)" stroke-width="1.2"/>
+        <rect x="1098" y="78" width="132" height="5" rx="2" fill="#FF5A1F" class="bar" style="animation-delay:1.69s"/>
+        <text x="1112" y="106" font-size="11" font-weight="700" fill="#A8360C">08</text>
+        <text x="1112" y="132" font-size="15" font-weight="800" fill="#171717">Actions</text>
+        <text x="1112" y="156" font-size="11" font-weight="500" fill="#5F5B55">Hypotheses &amp; KPIs</text>
+      </g>
+      
+  </g>
+</svg>

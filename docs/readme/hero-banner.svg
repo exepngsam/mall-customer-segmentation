@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-label="Mall Customer Segmentation hero banner showing 200 customers settling from a scattered cloud into 5 K-Means clusters.">
+  <style>
+    .bg-font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .line-reveal {
+      opacity: 0.15;
+      transform: translateY(16px);
+      animation: lineIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .l1 { animation-delay: 0.05s; }
+    .l2 { animation-delay: 0.18s; }
+    .l3 { animation-delay: 0.32s; }
+    .sub { opacity: 0.25; animation: fadeIn 0.7s ease-out 0.55s forwards; }
+    .pt {
+      opacity: 0.85;
+      transform: translate(var(--dx), var(--dy));
+      animation: settlePoint 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hulls {
+      opacity: 0;
+      animation: fadeIn 0.65s ease-out 1.45s forwards;
+    }
+    @keyframes lineIn {
+      from { opacity: 0.15; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes settlePoint {
+      0%   { transform: translate(var(--dx), var(--dy)); opacity: 0.85; }
+      100% { transform: translate(0px, 0px); opacity: 0.94; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .line-reveal, .sub, .pt, .hulls {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <!-- Editorial Warm Bone Canvas -->
+  <rect x="0.5" y="0.5" width="1279" height="479" rx="14" fill="#E9E6E1" stroke="rgba(23,23,23,0.14)"/>
+
+  <!-- Left Editorial Column -->
+  <g class="bg-font">
+    <text x="56" y="76" font-size="12" font-weight="700" letter-spacing="2.2" fill="#5F5B55">UNSUPERVISED MACHINE LEARNING · CLIENT-SIDE STUDIO</text>
+    <rect x="56" y="92" width="48" height="3" fill="#FF5A1F"/>
+
+    <text x="56" y="168" font-size="62" font-weight="900" letter-spacing="-1.8" fill="#171717" class="line-reveal l1">MALL</text>
+    <text x="56" y="234" font-size="62" font-weight="900" letter-spacing="-1.8" fill="#171717" class="line-reveal l2">CUSTOMER</text>
+    <text x="56" y="300" font-size="62" font-weight="900" letter-spacing="-1.8" fill="#A8360C" class="line-reveal l3">SEGMENTATION.</text>
+
+    <text x="56" y="348" font-size="16" font-weight="400" fill="#5F5B55" class="sub">From raw CSV audit to K-Means, Hierarchical clustering,</text>
+    <text x="56" y="372" font-size="16" font-weight="400" fill="#5F5B55" class="sub">internal validity evaluation, and testable segment hypotheses.</text>
+
+    <!-- Bottom live summary pills -->
+    <g class="sub">
+      <rect x="56" y="402" width="128" height="30" rx="5" fill="#F4F2EE" stroke="rgba(23,23,23,0.14)"/>
+      <text x="120" y="421" text-anchor="middle" font-size="12" font-weight="700" fill="#171717">200 RECORDS</text>
+
+      <rect x="196" y="402" width="160" height="30" rx="5" fill="#F4F2EE" stroke="rgba(23,23,23,0.14)"/>
+      <text x="276" y="421" text-anchor="middle" font-size="12" font-weight="700" fill="#171717">K = 5 · SIL 0.607</text>
+
+      <rect x="368" y="402" width="194" height="30" rx="5" fill="#FFF6E8" stroke="rgba(128,83,10,0.35)"/>
+      <text x="465" y="421" text-anchor="middle" font-size="11.5" font-weight="700" fill="#80530A">SAMPLE DATA · SEED 2025</text>
+    </g>
+  </g>
+
+  <!-- Right Live Clustering Panel -->
+  <g class="bg-font">
+    <rect x="660" y="54" width="564" height="372" rx="10" fill="#FFFFFF" stroke="rgba(23,23,23,0.14)"/>
+    <text x="680" y="78" font-size="11" font-weight="700" letter-spacing="1.2" fill="#A8360C">FIG 01 · K-MEANS CLUSTERS (INCOME VS SPENDING SCORE)</text>
+
+    <!-- Grid lines -->
+    <line x1="702" y1="308.3" x2="1192" y2="308.3" stroke="rgba(23,23,23,0.06)"/>
+    <line x1="702" y1="238.6" x2="1192" y2="238.6" stroke="rgba(23,23,23,0.06)"/>
+    <line x1="702" y1="168.9" x2="1192" y2="168.9" stroke="rgba(23,23,23,0.06)"/>
+    <line x1="810.9" y1="88" x2="810.9" y2="378" stroke="rgba(23,23,23,0.06)"/>
+    <line x1="956.1" y1="88" x2="956.1" y2="378" stroke="rgba(23,23,23,0.06)"/>
+    <line x1="1101.3" y1="88" x2="1101.3" y2="378" stroke="rgba(23,23,23,0.06)"/>
+
+    <!-- Axis labels -->
+    <text x="948" y="410" text-anchor="middle" font-size="11" font-weight="600" fill="#5F5B55">Annual Income (k$)</text>
+    <text transform="translate(678, 232) rotate(-90)" text-anchor="middle" font-size="11" font-weight="600" fill="#5F5B55">Spending Score (1–100)</text>
+
+    <!-- Geometric cluster hulls -->
+    <g class="hulls">
+      <path d="M720.1,361.3 L727.4,288.8 L738.3,286.0 L785.5,280.4 L818.1,294.3 L785.5,361.3 L774.6,366.8 L741.9,364.1 Z" fill="#2B5B6C" fill-opacity="0.08" stroke="#2B5B6C" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="761.9" y="323.8" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="800" fill="#171717" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">C0</text>
+      <path d="M720.1,129.8 L727.4,121.5 L763.7,118.7 L796.4,135.4 L800.0,141.0 L796.4,171.7 L785.5,210.7 L760.1,191.2 Z" fill="#5C7A52" fill-opacity="0.08" stroke="#5C7A52" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="766.9" y="158.1" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="800" fill="#171717" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">C1</text>
+      <path d="M800.0,241.4 L821.8,210.7 L869.0,194.0 L941.6,238.6 L905.3,291.6 L803.6,266.5 Z" fill="#8C5A3C" fill-opacity="0.08" stroke="#8C5A3C" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="868.3" y="241.5" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="800" fill="#171717" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">C2</text>
+      <path d="M876.2,330.6 L879.9,325.0 L894.4,305.5 L1046.8,299.9 L1075.9,319.4 L1065.0,339.0 L1028.7,375.2 L963.3,375.2 Z" fill="#5B4E77" fill-opacity="0.08" stroke="#5B4E77" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="969.4" y="329.3" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="800" fill="#171717" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">C3</text>
+      <path d="M894.4,157.7 L905.3,129.8 L948.8,101.9 L1050.4,104.7 L1057.7,152.1 L1014.1,196.8 L974.2,205.1 Z" fill="#B5892E" fill-opacity="0.08" stroke="#B5892E" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="981.7" y="146.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="800" fill="#171717" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">C4</text>
+    </g>
+
+    <!-- 200 real sample points drifting into clusters -->
+    <g>
+      <g class="pt" style="--dx:92.0px;--dy:-8.4px;animation-delay:0.35s"><circle cx="865.3" cy="241.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:90.3px;--dy:12.7px;animation-delay:0.39s"><circle cx="843.6" cy="227.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:101.8px;--dy:-30.3px;animation-delay:0.44s"><circle cx="847.2" cy="249.7" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:178.1px;--dy:35.1px;animation-delay:0.48s"><circle cx="785.5" cy="210.7" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:54.9px;--dy:-36.6px;animation-delay:0.53s"><circle cx="861.7" cy="266.5" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:16.1px;--dy:89.5px;animation-delay:0.57s"><circle cx="959.7" cy="132.6" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:75.7px;--dy:32.4px;animation-delay:0.62s"><circle cx="861.7" cy="221.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-63.7px;--dy:82.2px;animation-delay:0.67s"><circle cx="992.4" cy="129.8" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-12.8px;--dy:53.2px;animation-delay:0.71s"><circle cx="999.6" cy="188.4" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:25.7px;--dy:4.6px;animation-delay:0.75s"><circle cx="879.9" cy="238.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:225.1px;--dy:-114.5px;animation-delay:0.80s"><circle cx="741.9" cy="322.2" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:107.3px;--dy:47.4px;animation-delay:0.84s"><circle cx="854.4" cy="213.5" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-93.5px;--dy:26.6px;animation-delay:0.35s"><circle cx="996.0" cy="191.2" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:115.7px;--dy:-23.5px;animation-delay:0.39s"><circle cx="883.5" cy="249.7" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:89.7px;--dy:21.3px;animation-delay:0.44s"><circle cx="825.4" cy="238.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:194.1px;--dy:-117.3px;animation-delay:0.48s"><circle cx="745.6" cy="316.7" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:18.0px;--dy:50.4px;animation-delay:0.53s"><circle cx="974.2" cy="205.1" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-128.0px;--dy:37.7px;animation-delay:0.57s"><circle cx="1014.1" cy="196.8" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:202.3px;--dy:-120.9px;animation-delay:0.62s"><circle cx="789.1" cy="327.8" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:125.9px;--dy:-23.4px;animation-delay:0.67s"><circle cx="818.1" cy="294.3" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:104.8px;--dy:62.1px;animation-delay:0.71s"><circle cx="800.0" cy="141.0" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:264.7px;--dy:75.0px;animation-delay:0.75s"><circle cx="749.2" cy="163.3" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-44.0px;--dy:-68.7px;animation-delay:0.80s"><circle cx="934.3" cy="325.0" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:177.0px;--dy:-88.1px;animation-delay:0.84s"><circle cx="785.5" cy="280.4" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:110.2px;--dy:3.5px;animation-delay:0.35s"><circle cx="872.6" cy="266.5" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:77.0px;--dy:-69.0px;animation-delay:0.39s"><circle cx="800.0" cy="288.8" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:189.6px;--dy:-32.5px;animation-delay:0.44s"><circle cx="825.4" cy="246.9" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-82.1px;--dy:-72.7px;animation-delay:0.48s"><circle cx="999.6" cy="347.3" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-28.1px;--dy:43.2px;animation-delay:0.53s"><circle cx="948.8" cy="146.6" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:158.9px;--dy:-8.9px;animation-delay:0.57s"><circle cx="858.1" cy="263.7" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-159.4px;--dy:-105.0px;animation-delay:0.62s"><circle cx="1028.7" cy="350.1" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:67.8px;--dy:-152.2px;animation-delay:0.67s"><circle cx="923.4" cy="344.5" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:186.5px;--dy:-52.0px;animation-delay:0.71s"><circle cx="774.6" cy="333.4" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-104.7px;--dy:22.5px;animation-delay:0.75s"><circle cx="985.1" cy="180.0" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:254.0px;--dy:-126.9px;animation-delay:0.80s"><circle cx="778.2" cy="355.7" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:4.6px;--dy:29.3px;animation-delay:0.84s"><circle cx="883.5" cy="241.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-1.4px;--dy:-127.3px;animation-delay:0.35s"><circle cx="948.8" cy="308.3" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:83.5px;--dy:103.2px;animation-delay:0.39s"><circle cx="923.4" cy="168.9" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:9.9px;--dy:-30.0px;animation-delay:0.44s"><circle cx="847.2" cy="258.1" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:136.4px;--dy:-4.8px;animation-delay:0.48s"><circle cx="883.5" cy="205.1" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:210.3px;--dy:-74.3px;animation-delay:0.53s"><circle cx="720.1" cy="361.3" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-131.6px;--dy:-189.2px;animation-delay:0.57s"><circle cx="1028.7" cy="375.2" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-11.9px;--dy:143.1px;animation-delay:0.62s"><circle cx="1050.4" cy="104.7" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-14.6px;--dy:-71.7px;animation-delay:0.67s"><circle cx="876.2" cy="330.6" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:82.7px;--dy:-56.7px;animation-delay:0.71s"><circle cx="898.0" cy="235.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:104.2px;--dy:34.3px;animation-delay:0.75s"><circle cx="879.9" cy="252.5" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:10.1px;--dy:-19.6px;animation-delay:0.80s"><circle cx="847.2" cy="227.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:257.4px;--dy:52.2px;animation-delay:0.84s"><circle cx="785.5" cy="163.3" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:124.8px;--dy:110.3px;animation-delay:0.35s"><circle cx="771.0" cy="174.4" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-30.6px;--dy:38.4px;animation-delay:0.39s"><circle cx="956.1" cy="135.4" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:71.6px;--dy:107.9px;animation-delay:0.44s"><circle cx="959.7" cy="160.5" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:108.7px;--dy:-92.7px;animation-delay:0.48s"><circle cx="734.7" cy="333.4" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:219.0px;--dy:50.1px;animation-delay:0.53s"><circle cx="796.4" cy="135.4" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:103.7px;--dy:57.4px;animation-delay:0.57s"><circle cx="847.2" cy="238.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-30.0px;--dy:46.7px;animation-delay:0.62s"><circle cx="901.6" cy="141.0" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:146.4px;--dy:6.1px;animation-delay:0.67s"><circle cx="908.9" cy="230.2" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-140.6px;--dy:124.9px;animation-delay:0.71s"><circle cx="1003.3" cy="149.3" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:118.7px;--dy:-70.3px;animation-delay:0.75s"><circle cx="843.6" cy="238.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-29.4px;--dy:137.9px;animation-delay:0.80s"><circle cx="1039.6" cy="149.3" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-118.5px;--dy:82.7px;animation-delay:0.84s"><circle cx="956.1" cy="135.4" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:24.1px;--dy:36.7px;animation-delay:0.35s"><circle cx="1021.4" cy="163.3" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:42.8px;--dy:36.4px;animation-delay:0.39s"><circle cx="869.0" cy="260.9" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-122.2px;--dy:-154.0px;animation-delay:0.44s"><circle cx="1021.4" cy="325.0" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:43.2px;--dy:149.5px;animation-delay:0.48s"><circle cx="1010.5" cy="110.3" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:69.5px;--dy:62.1px;animation-delay:0.53s"><circle cx="767.3" cy="194.0" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:260.4px;--dy:11.0px;animation-delay:0.57s"><circle cx="741.9" cy="160.5" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:202.1px;--dy:3.9px;animation-delay:0.62s"><circle cx="774.6" cy="297.1" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-36.7px;--dy:-55.3px;animation-delay:0.67s"><circle cx="883.5" cy="249.7" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:313.0px;--dy:49.6px;animation-delay:0.71s"><circle cx="752.8" cy="171.7" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-22.1px;--dy:48.2px;animation-delay:0.75s"><circle cx="894.4" cy="241.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:43.1px;--dy:3.2px;animation-delay:0.80s"><circle cx="894.4" cy="157.7" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:233.3px;--dy:16.3px;animation-delay:0.84s"><circle cx="803.6" cy="266.5" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-53.1px;--dy:10.4px;animation-delay:0.35s"><circle cx="876.2" cy="221.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:94.6px;--dy:-133.0px;animation-delay:0.39s"><circle cx="945.2" cy="316.7" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:192.9px;--dy:-15.2px;animation-delay:0.44s"><circle cx="741.9" cy="322.2" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:103.7px;--dy:-6.8px;animation-delay:0.48s"><circle cx="767.3" cy="180.0" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:177.7px;--dy:13.8px;animation-delay:0.53s"><circle cx="894.4" cy="233.0" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:63.6px;--dy:112.6px;animation-delay:0.57s"><circle cx="774.6" cy="160.5" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:7.5px;--dy:10.2px;animation-delay:0.62s"><circle cx="974.2" cy="149.3" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:223.8px;--dy:146.6px;animation-delay:0.67s"><circle cx="781.9" cy="154.9" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-124.0px;--dy:84.3px;animation-delay:0.71s"><circle cx="948.8" cy="121.5" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:312.5px;--dy:-101.5px;animation-delay:0.75s"><circle cx="756.4" cy="305.5" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-157.0px;--dy:3.6px;animation-delay:0.80s"><circle cx="1046.8" cy="299.9" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:123.0px;--dy:-203.6px;animation-delay:0.84s"><circle cx="785.5" cy="361.3" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:113.3px;--dy:101.7px;animation-delay:0.35s"><circle cx="948.8" cy="171.7" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-217.0px;--dy:-84.0px;animation-delay:0.39s"><circle cx="1032.3" cy="333.4" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:225.9px;--dy:-73.4px;animation-delay:0.44s"><circle cx="800.0" cy="241.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:174.1px;--dy:-12.0px;animation-delay:0.48s"><circle cx="789.1" cy="325.0" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-65.7px;--dy:-55.6px;animation-delay:0.53s"><circle cx="908.9" cy="235.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:186.6px;--dy:-19.3px;animation-delay:0.57s"><circle cx="898.0" cy="249.7" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-57.3px;--dy:160.4px;animation-delay:0.62s"><circle cx="905.3" cy="129.8" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:216.5px;--dy:-157.5px;animation-delay:0.67s"><circle cx="738.3" cy="308.3" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:257.4px;--dy:-55.8px;animation-delay:0.71s"><circle cx="778.2" cy="352.9" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-32.2px;--dy:4.8px;animation-delay:0.75s"><circle cx="839.9" cy="216.3" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:169.5px;--dy:-119.6px;animation-delay:0.80s"><circle cx="894.4" cy="305.5" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:161.6px;--dy:185.1px;animation-delay:0.84s"><circle cx="752.8" cy="129.8" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-17.2px;--dy:-87.8px;animation-delay:0.35s"><circle cx="894.4" cy="246.9" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:18.5px;--dy:-79.3px;animation-delay:0.39s"><circle cx="1065.0" cy="339.0" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-184.3px;--dy:104.8px;animation-delay:0.44s"><circle cx="999.6" cy="163.3" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-53.4px;--dy:1.9px;animation-delay:0.48s"><circle cx="1057.7" cy="152.1" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:253.1px;--dy:-49.5px;animation-delay:0.53s"><circle cx="741.9" cy="364.1" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-76.5px;--dy:-27.2px;animation-delay:0.57s"><circle cx="894.4" cy="219.1" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:220.9px;--dy:-10.2px;animation-delay:0.62s"><circle cx="869.0" cy="221.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:138.3px;--dy:184.8px;animation-delay:0.67s"><circle cx="727.4" cy="121.5" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:141.4px;--dy:-178.9px;animation-delay:0.71s"><circle cx="781.9" cy="325.0" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:213.5px;--dy:63.2px;animation-delay:0.75s"><circle cx="850.8" cy="224.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:33.5px;--dy:120.8px;animation-delay:0.80s"><circle cx="763.7" cy="118.7" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:170.7px;--dy:-157.0px;animation-delay:0.84s"><circle cx="879.9" cy="325.0" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:166.6px;--dy:8.8px;animation-delay:0.35s"><circle cx="778.2" cy="313.9" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-135.7px;--dy:21.9px;animation-delay:0.39s"><circle cx="981.5" cy="143.8" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:339.1px;--dy:-102.3px;animation-delay:0.44s"><circle cx="760.1" cy="344.5" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-45.3px;--dy:93.3px;animation-delay:0.48s"><circle cx="869.0" cy="194.0" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:92.6px;--dy:-84.1px;animation-delay:0.53s"><circle cx="883.5" cy="227.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:246.4px;--dy:139.5px;animation-delay:0.57s"><circle cx="781.9" cy="171.7" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-39.1px;--dy:-28.0px;animation-delay:0.62s"><circle cx="836.3" cy="235.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:337.6px;--dy:22.7px;animation-delay:0.67s"><circle cx="749.2" cy="168.9" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-72.4px;--dy:-55.4px;animation-delay:0.71s"><circle cx="963.3" cy="375.2" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-59.9px;--dy:44.3px;animation-delay:0.75s"><circle cx="948.8" cy="101.9" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:362.1px;--dy:-14.8px;animation-delay:0.80s"><circle cx="727.4" cy="288.8" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-208.7px;--dy:-70.7px;animation-delay:0.84s"><circle cx="1003.3" cy="330.6" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-10.4px;--dy:16.5px;animation-delay:0.35s"><circle cx="1039.6" cy="135.4" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:219.1px;--dy:-13.0px;animation-delay:0.39s"><circle cx="760.1" cy="339.0" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:45.6px;--dy:-131.2px;animation-delay:0.44s"><circle cx="771.0" cy="308.3" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:162.5px;--dy:72.7px;animation-delay:0.48s"><circle cx="945.2" cy="149.3" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-184.5px;--dy:167.4px;animation-delay:0.53s"><circle cx="1025.0" cy="138.2" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-93.3px;--dy:-21.2px;animation-delay:0.57s"><circle cx="1035.9" cy="157.7" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:209.9px;--dy:52.9px;animation-delay:0.62s"><circle cx="850.8" cy="249.7" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:22.9px;--dy:-84.0px;animation-delay:0.67s"><circle cx="760.1" cy="311.1" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:101.0px;--dy:-153.5px;animation-delay:0.71s"><circle cx="974.2" cy="325.0" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:64.4px;--dy:108.1px;animation-delay:0.75s"><circle cx="858.1" cy="221.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:112.1px;--dy:-162.4px;animation-delay:0.80s"><circle cx="741.9" cy="313.9" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:287.5px;--dy:17.5px;animation-delay:0.84s"><circle cx="821.8" cy="238.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-144.7px;--dy:167.9px;animation-delay:0.35s"><circle cx="945.2" cy="113.1" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:113.3px;--dy:-139.0px;animation-delay:0.39s"><circle cx="887.1" cy="277.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:240.9px;--dy:-42.6px;animation-delay:0.44s"><circle cx="774.6" cy="366.8" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-207.9px;--dy:65.9px;animation-delay:0.48s"><circle cx="999.6" cy="127.0" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:140.8px;--dy:-124.7px;animation-delay:0.53s"><circle cx="967.0" cy="325.0" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-97.9px;--dy:5.0px;animation-delay:0.57s"><circle cx="963.3" cy="316.7" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-17.6px;--dy:-193.2px;animation-delay:0.62s"><circle cx="923.4" cy="327.8" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:123.2px;--dy:-85.9px;animation-delay:0.67s"><circle cx="967.0" cy="375.2" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:5.6px;--dy:96.7px;animation-delay:0.71s"><circle cx="771.0" cy="152.1" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:164.2px;--dy:-124.7px;animation-delay:0.75s"><circle cx="890.7" cy="277.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-29.9px;--dy:225.3px;animation-delay:0.80s"><circle cx="988.7" cy="110.3" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-84.5px;--dy:-79.5px;animation-delay:0.84s"><circle cx="905.3" cy="241.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:361.8px;--dy:43.8px;animation-delay:0.35s"><circle cx="760.1" cy="191.2" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-126.3px;--dy:-28.9px;animation-delay:0.39s"><circle cx="941.6" cy="330.6" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:93.2px;--dy:-120.4px;animation-delay:0.44s"><circle cx="872.6" cy="249.7" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:164.7px;--dy:78.7px;animation-delay:0.48s"><circle cx="887.1" cy="238.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-302.8px;--dy:-106.7px;animation-delay:0.53s"><circle cx="1075.9" cy="319.4" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:110.2px;--dy:48.4px;animation-delay:0.57s"><circle cx="988.7" cy="129.8" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:21.1px;--dy:82.0px;animation-delay:0.62s"><circle cx="876.2" cy="252.5" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:71.2px;--dy:-33.7px;animation-delay:0.67s"><circle cx="796.4" cy="171.7" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:93.2px;--dy:155.5px;animation-delay:0.71s"><circle cx="1021.4" cy="115.9" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-97.2px;--dy:24.8px;animation-delay:0.75s"><circle cx="876.2" cy="246.9" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:176.0px;--dy:-107.2px;animation-delay:0.80s"><circle cx="850.8" cy="244.2" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:176.1px;--dy:125.4px;animation-delay:0.84s"><circle cx="821.8" cy="210.7" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:71.2px;--dy:47.3px;animation-delay:0.35s"><circle cx="720.1" cy="129.8" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:242.6px;--dy:-40.7px;animation-delay:0.39s"><circle cx="883.5" cy="252.5" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-52.0px;--dy:48.4px;animation-delay:0.44s"><circle cx="890.7" cy="272.0" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:21.7px;--dy:-127.6px;animation-delay:0.48s"><circle cx="905.3" cy="252.5" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:242.1px;--dy:66.4px;animation-delay:0.53s"><circle cx="843.6" cy="238.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:9.3px;--dy:86.0px;animation-delay:0.57s"><circle cx="752.8" cy="149.3" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:139.5px;--dy:-81.5px;animation-delay:0.62s"><circle cx="941.6" cy="238.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:123.9px;--dy:112.7px;animation-delay:0.67s"><circle cx="810.9" cy="230.2" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:52.0px;--dy:-153.1px;animation-delay:0.71s"><circle cx="778.2" cy="299.9" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:139.6px;--dy:61.5px;animation-delay:0.75s"><circle cx="992.4" cy="188.4" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:41.6px;--dy:-58.2px;animation-delay:0.80s"><circle cx="749.2" cy="352.9" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:104.8px;--dy:-208.6px;animation-delay:0.84s"><circle cx="887.1" cy="333.4" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:299.4px;--dy:45.1px;animation-delay:0.35s"><circle cx="738.3" cy="286.0" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:0.3px;--dy:67.0px;animation-delay:0.39s"><circle cx="767.3" cy="129.8" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:219.4px;--dy:-123.2px;animation-delay:0.44s"><circle cx="901.6" cy="311.1" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-100.6px;--dy:231.4px;animation-delay:0.48s"><circle cx="970.6" cy="104.7" r="4.1" fill="#B5892E" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:9.6px;--dy:-93.2px;animation-delay:0.53s"><circle cx="876.2" cy="219.1" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:245.9px;--dy:57.5px;animation-delay:0.57s"><circle cx="869.0" cy="230.2" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-181.4px;--dy:-45.7px;animation-delay:0.62s"><circle cx="941.6" cy="305.5" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:298.0px;--dy:-197.9px;animation-delay:0.67s"><circle cx="756.4" cy="336.2" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:63.5px;--dy:90.8px;animation-delay:0.71s"><circle cx="912.5" cy="255.3" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-109.2px;--dy:-130.6px;animation-delay:0.75s"><circle cx="905.3" cy="291.6" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:283.0px;--dy:-10.0px;animation-delay:0.80s"><circle cx="858.1" cy="235.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-2.7px;--dy:80.4px;animation-delay:0.84s"><circle cx="814.5" cy="235.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:224.4px;--dy:-210.5px;animation-delay:0.35s"><circle cx="727.4" cy="327.8" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:261.3px;--dy:62.3px;animation-delay:0.39s"><circle cx="814.5" cy="258.1" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-142.7px;--dy:-21.4px;animation-delay:0.44s"><circle cx="894.4" cy="241.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:48.6px;--dy:-166.3px;animation-delay:0.48s"><circle cx="1057.7" cy="330.6" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:118.7px;--dy:198.3px;animation-delay:0.53s"><circle cx="789.1" cy="149.3" r="4.1" fill="#5C7A52" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-71.4px;--dy:-173.0px;animation-delay:0.57s"><circle cx="916.1" cy="305.5" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:399.3px;--dy:-67.1px;animation-delay:0.62s"><circle cx="738.3" cy="333.4" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-93.7px;--dy:51.8px;animation-delay:0.67s"><circle cx="861.7" cy="233.0" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:143.9px;--dy:-96.1px;animation-delay:0.71s"><circle cx="876.2" cy="219.1" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:146.3px;--dy:107.9px;animation-delay:0.75s"><circle cx="872.6" cy="235.8" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-14.6px;--dy:-170.1px;animation-delay:0.80s"><circle cx="781.9" cy="350.1" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:115.5px;--dy:-111.0px;animation-delay:0.84s"><circle cx="1025.0" cy="311.1" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-34.7px;--dy:68.4px;animation-delay:0.35s"><circle cx="876.2" cy="266.5" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-40.4px;--dy:-215.2px;animation-delay:0.39s"><circle cx="948.8" cy="330.6" r="4.1" fill="#5B4E77" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:241.2px;--dy:77.0px;animation-delay:0.44s"><circle cx="869.0" cy="227.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-142.5px;--dy:-9.7px;animation-delay:0.48s"><circle cx="887.1" cy="255.3" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:311.3px;--dy:-154.5px;animation-delay:0.53s"><circle cx="771.0" cy="297.1" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:106.9px;--dy:84.8px;animation-delay:0.57s"><circle cx="843.6" cy="269.3" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:-121.1px;--dy:-96.4px;animation-delay:0.62s"><circle cx="927.0" cy="241.4" r="4.1" fill="#8C5A3C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+      <g class="pt" style="--dx:413.7px;--dy:-69.5px;animation-delay:0.67s"><circle cx="738.3" cy="311.1" r="4.1" fill="#2B5B6C" stroke="#FFFFFF" stroke-width="0.9"/></g>
+    </g>
+  </g>
+</svg>
