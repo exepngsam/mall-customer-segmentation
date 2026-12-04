@@ -65,6 +65,7 @@ export const LandingPage: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const searchBtnRef = useRef<HTMLButtonElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const prefetchedRef = useRef(false);
 
   const [videoFailed, setVideoFailed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -73,6 +74,35 @@ export const LandingPage: React.FC = () => {
   const [activeSearchIdx, setActiveSearchIdx] = useState(0);
   const [slideIndex, setSlideIndex] = useState(0);
   const [hasCycled, setHasCycled] = useState(false);
+
+  const prefetchWorkspace = () => {
+    if (prefetchedRef.current) return;
+    prefetchedRef.current = true;
+    void import('./workspace/WorkspaceApp');
+    void import('./workspace/OverviewView');
+  };
+
+  useEffect(() => {
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(prefetchWorkspace, { timeout: 1500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(prefetchWorkspace, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!searchOpen && !mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [searchOpen, mobileMenuOpen]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -227,7 +257,7 @@ export const LandingPage: React.FC = () => {
           muted
           playsInline
           onError={() => setVideoFailed(true)}
-          className="fixed inset-0 w-full h-full object-cover z-0 pointer-events-none"
+          className="fixed inset-0 w-full h-full object-cover z-0 pointer-events-none landing-video-layer"
           src={HERO_VIDEO_URL}
         />
       )}
@@ -255,9 +285,11 @@ export const LandingPage: React.FC = () => {
             <a
               key={item.path}
               href={`#${item.path}`}
+              onPointerEnter={prefetchWorkspace}
+              onFocus={prefetchWorkspace}
               onClick={(e) => handleRouteLink(e, item.path)}
               className="text-sm text-white hover:text-gray-300 transition-colors no-underline animate-blur-fade-up min-h-[44px] inline-flex items-center"
-              style={{ animationDelay: item.delay }}
+              style={{ animationDelay: `${Number.parseInt(item.delay, 10) * 0.6}ms` }}
             >
               {item.label}
             </a>
@@ -271,7 +303,7 @@ export const LandingPage: React.FC = () => {
             type="button"
             onClick={() => setSearchOpen(true)}
             className="hidden sm:inline-flex items-center justify-center gap-2 rounded-full liquid-glass px-5 h-11 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer animate-blur-fade-up"
-            style={{ animationDelay: '350ms' }}
+            style={{ animationDelay: '210ms' }}
             aria-label="Search workspace views and segments"
           >
             <Search size={18} aria-hidden="true" />
@@ -283,7 +315,7 @@ export const LandingPage: React.FC = () => {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="lg:hidden w-11 h-11 rounded-full liquid-glass inline-flex items-center justify-center relative text-white cursor-pointer animate-blur-fade-up"
-            style={{ animationDelay: '350ms' }}
+            style={{ animationDelay: '210ms' }}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             aria-controls="landing-mobile-menu"
@@ -291,15 +323,15 @@ export const LandingPage: React.FC = () => {
             <Menu
               size={18}
               aria-hidden="true"
-              className={`absolute transition-all duration-500 ease-out ${
-                mobileMenuOpen ? 'rotate-180 opacity-0 scale-50' : 'rotate-0 opacity-100 scale-100'
+              className={`absolute transition-[transform,opacity] duration-250 ease-out transform-gpu ${
+                mobileMenuOpen ? 'rotate-90 opacity-0 scale-75' : 'rotate-0 opacity-100 scale-100'
               }`}
             />
             <X
               size={18}
               aria-hidden="true"
-              className={`absolute transition-all duration-500 ease-out ${
-                mobileMenuOpen ? 'rotate-0 opacity-100 scale-100' : '-rotate-180 opacity-0 scale-50'
+              className={`absolute transition-[transform,opacity] duration-250 ease-out transform-gpu ${
+                mobileMenuOpen ? 'rotate-0 opacity-100 scale-100' : '-rotate-90 opacity-0 scale-75'
               }`}
             />
           </button>
@@ -310,10 +342,10 @@ export const LandingPage: React.FC = () => {
       <div
         id="landing-mobile-menu"
         aria-hidden={!mobileMenuOpen}
-        className={`lg:hidden absolute top-[72px] left-0 right-0 z-40 transition-all duration-500 ease-out bg-gray-900/95 backdrop-blur-lg border-t border-b border-gray-800 shadow-2xl px-4 py-4 ${
+        className={`lg:hidden fixed top-[72px] left-3 right-3 z-40 rounded-2xl transition-[transform,opacity] duration-250 ease-out transform-gpu bg-gray-900/95 border border-white/15 shadow-2xl px-4 py-4 ${
           mobileMenuOpen
             ? 'translate-y-0 opacity-100'
-            : '-translate-y-4 opacity-0 pointer-events-none'
+            : '-translate-y-3 opacity-0 pointer-events-none'
         }`}
       >
         <nav aria-label="Mobile workspace links" className="flex flex-col gap-1">
@@ -323,10 +355,10 @@ export const LandingPage: React.FC = () => {
               href={`#${item.path}`}
               tabIndex={mobileMenuOpen ? 0 : -1}
               onClick={(e) => handleRouteLink(e, item.path)}
-              className={`py-3 px-3 rounded-lg hover:bg-gray-800/50 text-white text-sm no-underline transition-all duration-500 ease-out min-h-[44px] flex items-center ${
-                mobileMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-4 opacity-0'
+              className={`py-3 px-3 rounded-lg hover:bg-white/10 text-white text-sm no-underline transition-[transform,opacity,background-color] duration-250 ease-out min-h-[44px] flex items-center ${
+                mobileMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0'
               }`}
-              style={{ transitionDelay: mobileMenuOpen ? `${idx * 50}ms` : '0ms' }}
+              style={{ transitionDelay: mobileMenuOpen ? `${idx * 30}ms` : '0ms' }}
             >
               {item.label}
             </a>
@@ -352,14 +384,14 @@ export const LandingPage: React.FC = () => {
       {/* Hero Content */}
       <main
         id="main-content"
-        className="relative z-10 flex-1 flex flex-col justify-end px-4 sm:px-6 md:px-12 pb-8 md:pb-16 pt-8"
+        className="relative z-10 flex-1 flex flex-col justify-end px-4 sm:px-6 md:px-12 pb-6 sm:pb-10 md:pb-16 pt-6"
       >
-        <div className="flex flex-col md:flex-row items-start md:items-end gap-8 justify-between">
+        <div className="flex flex-col md:flex-row items-start md:items-end gap-6 md:gap-8 justify-between">
           {/* Left Side */}
           <div className="flex-1 max-w-4xl">
             <div
-              className="flex flex-wrap items-center gap-3 sm:gap-6 mb-6 md:mb-8 text-xs sm:text-sm text-white animate-blur-fade-up"
-              style={{ animationDelay: '300ms' }}
+              className="flex flex-wrap items-center gap-3 sm:gap-6 mb-5 md:mb-8 text-xs sm:text-sm text-white animate-blur-fade-up"
+              style={{ animationDelay: '180ms' }}
             >
               <span className="inline-flex items-center gap-2 font-medium tabular-nums">
                 <Users size={16} className="fill-white sm:w-5 sm:h-5" aria-hidden="true" />
@@ -383,14 +415,14 @@ export const LandingPage: React.FC = () => {
             <div key={slideIndex}>
               <h1
                 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-[-0.04em] leading-[1.02] text-white mb-4 md:mb-6 animate-blur-fade-up drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
-                style={{ animationDelay: hasCycled ? '0ms' : '400ms' }}
+                style={{ animationDelay: hasCycled ? '0ms' : '240ms' }}
               >
                 {currentSlide.title}
               </h1>
 
               <p
                 className="text-base sm:text-lg md:text-xl text-gray-300 mb-6 md:mb-12 max-w-2xl animate-blur-fade-up drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
-                style={{ animationDelay: hasCycled ? '80ms' : '500ms' }}
+                style={{ animationDelay: hasCycled ? '50ms' : '300ms' }}
               >
                 {currentSlide.description}
               </p>
@@ -399,9 +431,11 @@ export const LandingPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <a
                 href="#/workspace/overview"
+                onPointerEnter={prefetchWorkspace}
+                onFocus={prefetchWorkspace}
                 onClick={(e) => handleRouteLink(e, '/workspace/overview')}
-                className="rounded-full font-medium px-6 sm:px-8 py-2.5 sm:py-3 min-h-[44px] bg-white text-black hover:bg-gray-200 inline-flex items-center gap-2 transition-colors no-underline animate-blur-fade-up"
-                style={{ animationDelay: '600ms' }}
+                className="rounded-full font-medium px-5 sm:px-8 py-2.5 sm:py-3 min-h-[44px] bg-white text-black hover:bg-gray-200 inline-flex items-center gap-2 transition-colors no-underline animate-blur-fade-up text-sm sm:text-base"
+                style={{ animationDelay: '360ms' }}
               >
                 <Play size={18} className="fill-black" aria-hidden="true" />
                 <span>Explore the Data</span>
@@ -410,8 +444,8 @@ export const LandingPage: React.FC = () => {
               <a
                 href={`#${METHODOLOGY_PATH}`}
                 onClick={(e) => handleRouteLink(e, METHODOLOGY_PATH)}
-                className="rounded-full font-medium px-6 sm:px-8 py-2.5 sm:py-3 min-h-[44px] liquid-glass text-white hover:bg-white/10 inline-flex items-center transition-colors no-underline animate-blur-fade-up"
-                style={{ animationDelay: '700ms' }}
+                className="rounded-full font-medium px-5 sm:px-8 py-2.5 sm:py-3 min-h-[44px] liquid-glass text-white hover:bg-white/10 inline-flex items-center transition-colors no-underline animate-blur-fade-up text-sm sm:text-base"
+                style={{ animationDelay: '420ms' }}
               >
                 <span>View Methodology</span>
               </a>
@@ -424,7 +458,7 @@ export const LandingPage: React.FC = () => {
               type="button"
               onClick={handlePrev}
               className="rounded-full liquid-glass px-4 sm:px-6 py-2.5 sm:py-3 min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer animate-blur-fade-up"
-              style={{ animationDelay: '800ms' }}
+              style={{ animationDelay: '480ms' }}
               aria-label="Previous slide"
             >
               <ChevronLeft size={18} aria-hidden="true" />
@@ -435,7 +469,7 @@ export const LandingPage: React.FC = () => {
               type="button"
               onClick={handleNext}
               className="rounded-full liquid-glass px-4 sm:px-6 py-2.5 sm:py-3 min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer animate-blur-fade-up"
-              style={{ animationDelay: '900ms' }}
+              style={{ animationDelay: '520ms' }}
               aria-label="Next slide"
             >
               <span>Next</span>
@@ -451,11 +485,11 @@ export const LandingPage: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="search-dialog-title"
-          className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-md flex items-start justify-center p-4 pt-16 sm:pt-20"
+          className="fixed inset-0 z-[70] bg-black/75 sm:backdrop-blur-sm flex items-start justify-center p-4 pt-14 sm:pt-20"
           onClick={closeSearch}
         >
           <div
-            className="w-full max-w-xl rounded-2xl p-5 sm:p-6 shadow-2xl"
+            className="w-full max-w-xl rounded-2xl p-4 sm:p-6 shadow-2xl animate-modal-in max-h-[85dvh] flex flex-col"
             style={{
               backgroundColor: 'var(--bg-panel)',
               color: 'var(--ink)',

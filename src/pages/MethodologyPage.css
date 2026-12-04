@@ -8,9 +8,10 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background-color: rgba(233, 230, 225, 0.92);
+  background-color: rgba(233, 230, 225, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
+  transform: translateZ(0);
 }
 
 .methodology-header-inner {
@@ -199,11 +200,41 @@
     padding-right: var(--space-4);
   }
 
+  .methodology-section {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+
+  .methodology-header-inner {
+    gap: var(--space-2);
+  }
+
+  .methodology-brand {
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+  }
+
+  .methodology-nav .btn {
+    padding: 0 var(--space-3);
+    font-size: var(--text-xs);
+  }
+
   .methodology-nav-link--hide-sm {
     display: none;
   }
 
+  .objective-card {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .journey-item-link {
+    padding: var(--space-3) var(--space-4);
+    min-height: 64px;
+  }
+
   .transition-section {
-    padding: var(--space-6) var(--space-5);
+    padding: var(--space-6) var(--space-4);
   }
 }

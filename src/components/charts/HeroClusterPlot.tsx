@@ -64,15 +64,26 @@ export const HeroClusterPlot: React.FC<HeroClusterPlotProps> = ({
   useEffect(() => {
     const el = containerRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
+    let rafId = 0;
     const ro = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry) return;
       const w = Math.max(220, Math.round(entry.contentRect.width));
       const h = Math.round(Math.min(460, Math.max(260, w * 0.78)));
-      setSize({ width: w, height: h });
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        setSize((prev) =>
+          Math.abs(prev.width - w) >= 2 || Math.abs(prev.height - h) >= 2
+            ? { width: w, height: h }
+            : prev
+        );
+      });
     });
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -310,7 +321,7 @@ export const HeroClusterPlot: React.FC<HeroClusterPlotProps> = ({
           <g
             style={{
               opacity: settled ? 1 : 0,
-              transition: reducedMotion ? 'none' : 'opacity 500ms var(--ease-editorial) 450ms',
+              transition: reducedMotion ? 'none' : 'opacity 360ms var(--ease-editorial) 240ms',
             }}
           >
             {chartData.hulls.map((hull) => {
@@ -367,9 +378,10 @@ export const HeroClusterPlot: React.FC<HeroClusterPlotProps> = ({
                   style={{
                     cursor: 'pointer',
                     opacity: isDimmed ? 0.35 : 0.9,
+                    transformBox: 'fill-box',
                     transition: reducedMotion
                       ? 'none'
-                      : `transform 900ms var(--ease-editorial) ${(pt.index % 15) * 14}ms, opacity 200ms ease`,
+                      : `transform 520ms var(--ease-editorial) ${(pt.index % 10) * 10}ms, opacity 160ms ease`,
                   }}
                   onMouseEnter={() =>
                     setHovered({

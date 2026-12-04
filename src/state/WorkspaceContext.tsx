@@ -97,8 +97,10 @@ export const WorkspaceProvider: React.FC<{
   const [pendingMapping, setPendingMapping] = useState<PendingMappingState | null>(null);
 
   const clientRef = useRef<ClusteringClient | null>(null);
+  const isSampleRef = useRef<boolean>(initial.metadata.isSample);
+  isSampleRef.current = metadata.isSample;
 
-  const loadDefaultDataset = useCallback(async () => {
+  const loadDefaultDataset = useCallback(async (forceReset = false) => {
     setParseError(null);
     setPendingMapping(null);
     try {
@@ -125,16 +127,18 @@ export const WorkspaceProvider: React.FC<{
     } catch {
       // Fall back silently to deterministic synthetic sample
     }
-    const sample = buildInitialSampleState();
-    setRawRows(sample.rows);
-    setMetadata(sample.metadata);
-    setRequestedK(null);
-    setSelectedClusterId(null);
+    if (forceReset || !isSampleRef.current) {
+      const sample = buildInitialSampleState();
+      setRawRows(sample.rows);
+      setMetadata(sample.metadata);
+      setRequestedK(null);
+      setSelectedClusterId(null);
+    }
     setIsReady(true);
   }, []);
 
   useEffect(() => {
-    void loadDefaultDataset();
+    void loadDefaultDataset(false);
   }, [loadDefaultDataset]);
 
   useEffect(() => {
@@ -373,7 +377,7 @@ export const WorkspaceProvider: React.FC<{
     confirmManualMapping,
     cancelManualMapping,
     clearParseError,
-    resetToDefault: loadDefaultDataset,
+    resetToDefault: () => loadDefaultDataset(true),
   };
 
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>;

@@ -197,7 +197,7 @@ export const DatasetOverviewView: React.FC = () => {
             marginBottom: 'var(--space-3)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--space-2)', flex: '1 1 240px', maxWidth: '100%' }}>
             <label htmlFor="preview-search" className="ws-label">
               Search rows
             </label>
@@ -205,6 +205,7 @@ export const DatasetOverviewView: React.FC = () => {
               id="preview-search"
               type="search"
               className="ws-input"
+              style={{ flex: '1 1 180px', minWidth: 0 }}
               placeholder="Filter by ID, Gender, Age, Income…"
               value={search}
               onChange={(e) => {

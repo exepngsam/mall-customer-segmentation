@@ -36,6 +36,14 @@
     font: inherit;
   }
 
+  a,
+  button,
+  [role='button'],
+  summary {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
   a {
     color: var(--orange-text);
     text-decoration-thickness: 1px;
@@ -151,6 +159,7 @@
 
 /* Editorial card surface */
 .panel {
+  min-width: 0;
   background-color: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -158,6 +167,7 @@
 }
 
 .surface-card {
+  min-width: 0;
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -166,9 +176,13 @@
 
 /* Contained horizontal scroll for tables and dendrograms */
 .scroll-container {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
@@ -201,31 +215,47 @@
   }
 }
 
-/* Smooth editorial route transition (transform + opacity only) */
+/* Smooth editorial route transition (GPU transform + opacity only, will-change scoped to active transitions) */
 .route-stage {
-  will-change: opacity, transform;
   transition:
-    opacity 280ms var(--ease-editorial),
-    transform 320ms var(--ease-editorial);
+    opacity 200ms var(--ease-editorial),
+    transform 240ms var(--ease-editorial);
 }
 
 .route-stage.is-leaving {
+  will-change: opacity, transform;
   opacity: 0;
-  transform: translateY(-10px);
+  transform: translate3d(0, -8px, 0);
 }
 
 .route-stage.is-entering {
-  animation: routeEnter 420ms var(--ease-editorial) both;
+  will-change: opacity, transform;
+  animation: routeEnter 320ms var(--ease-editorial) both;
 }
 
 @keyframes routeEnter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ws-view-enter {
+  animation: wsViewEnter 240ms var(--ease-editorial) both;
+}
+
+@keyframes wsViewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -235,10 +265,11 @@
   z-index: 90;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 280ms var(--ease-editorial);
+  transition: opacity 200ms var(--ease-editorial);
 }
 
 .route-veil.is-active {
+  will-change: opacity;
   opacity: 1;
 }
 
@@ -254,6 +285,7 @@
   .route-stage,
   .route-stage.is-leaving,
   .route-stage.is-entering,
+  .ws-view-enter,
   .route-veil {
     animation: none !important;
     transition: none !important;

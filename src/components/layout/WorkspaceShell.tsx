@@ -26,6 +26,8 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
 
   useEffect(() => {
     if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setDrawerOpen(false);
@@ -33,7 +35,10 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [drawerOpen]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetPath: string) => {

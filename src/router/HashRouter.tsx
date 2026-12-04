@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, startTransition, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { LANDING_PATH, METHODOLOGY_PATH, parseHashRoute } from './routes';
 
 export type RouteTransitionState = 'idle' | 'leaving' | 'entering';
@@ -89,7 +89,9 @@ export const HashRouterProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         clearTimers();
         setTransitionState('idle');
         setTransitionTarget(null);
-        finalizeNavigation();
+        startTransition(() => {
+          finalizeNavigation();
+        });
         return;
       }
 
@@ -103,14 +105,16 @@ export const HashRouterProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       setTransitionState('leaving');
 
       leaveTimerRef.current = window.setTimeout(() => {
-        finalizeNavigation();
-        setTransitionState('entering');
+        startTransition(() => {
+          finalizeNavigation();
+          setTransitionState('entering');
+        });
 
         enterTimerRef.current = window.setTimeout(() => {
           setTransitionState('idle');
           setTransitionTarget(null);
-        }, 420);
-      }, 280);
+        }, 340);
+      }, 210);
     },
     [path, clearTimers]
   );
