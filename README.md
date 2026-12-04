@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/TypeScript-5.7-FF5A1F?style=flat-square&labelColor=171717" alt="TypeScript 5.7" />
   <img src="https://img.shields.io/badge/React_19-Vite_6-5F5B55?style=flat-square&labelColor=171717" alt="React 19 and Vite 6" />
   <img src="https://img.shields.io/badge/Vitest-26_passed-3F6B4F?style=flat-square&labelColor=171717" alt="Vitest 26 passed" />
-  <img src="https://img.shields.io/badge/Licence-TODO-5F5B55?style=flat-square&labelColor=171717" alt="Licence TODO" />
+  <img src="https://img.shields.io/badge/Licence-MIT-5F5B55?style=flat-square&labelColor=171717" alt="Licence MIT" />
 </p>
 
 <p align="center">
@@ -277,7 +277,6 @@ npm run build
 
 ## Author, Acknowledgements & Licence
 
-- **Author**: `TODO: Add full author name` (GitHub: [@exepngsam](https://github.com/exepngsam))
-- **College / Course**: `TODO: Add college/university name and course/module code`
+- **Author**: [exepngsam](https://github.com/exepngsam)
 - **Acknowledgements**: Kaggle *Mall Customer Segmentation Data* (`vjchoudhary7`); `scikit-learn` & `scipy` reference specifications used for parity verification; `d3-scale`, `d3-shape`, `Papa Parse`, and `Lucide`.
-- **Licence**: `TODO: Add a LICENSE file (e.g., MIT) and declare "license" in package.json`
+- **Licence**: [MIT](LICENSE) © 2026 exepngsam
